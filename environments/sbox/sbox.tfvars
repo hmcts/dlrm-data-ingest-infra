@@ -243,6 +243,16 @@ landing_zones = {
         name  = "DTS DLRM Data Ingestion User (env:sandbox)"
         type  = "Group"
         roles = ["Reader"]
+      },
+      {
+        name  = "DTS AppReg"
+        type  = "Group"
+        roles = ["Reader"]
+      },
+      {
+        name  = "DTS Bootstrap (sub:dts-cftptl-intsvc)"
+        type  = "ServicePrincipal"
+        roles = ["Contributor"]
       }
     ]
     additional_nsg_rules = {
