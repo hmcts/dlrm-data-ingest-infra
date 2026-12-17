@@ -226,6 +226,60 @@ landing_zones = {
       }
     }
   }
+  "02" = {
+    logic_app_site_config = {
+      runtime_scale_monitoring_enabled = true
+    }
+    project                        = "Application Register Migration from Legacy"
+    deploy_bastion                 = true
+    use_microsoft_ip_kit_structure = true
+    role_based_access_control = [
+      {
+        name  = "DTS DLRM Data Ingestion Admin (env:sandbox)"
+        type  = "Group"
+        roles = ["Owner", "Storage Blob Data Owner"]
+      },
+      {
+        name  = "DTS DLRM Data Ingestion User (env:sandbox)"
+        type  = "Group"
+        roles = ["Reader"]
+      },
+      {
+        name  = "DTS AppReg"
+        type  = "Group"
+        roles = ["Reader"]
+      },
+      {
+        name  = "DTS Bootstrap (sub:dts-cftptl-intsvc)"
+        type  = "ServicePrincipal"
+        roles = ["Contributor"]
+      }
+    ]
+    additional_nsg_rules = {
+      Allow-F5-VPN-Inbound = {
+        priority                   = 220
+        direction                  = "Inbound"
+        access                     = "Allow"
+        protocol                   = "*"
+        source_port_range          = "*"
+        destination_port_range     = "*"
+        source_address_prefix      = "10.99.72.0/21"
+        destination_address_prefix = "*"
+        description                = "Allow F5 VPN."
+      }
+      Allow-MoJ-RDP-Inbound = {
+        priority                   = 250
+        direction                  = "Inbound"
+        access                     = "Allow"
+        protocol                   = "Tcp"
+        source_port_range          = "*"
+        destination_port_ranges    = ["3389"]
+        source_address_prefixes    = ["194.33.192.0/24", "194.33.196.0/24", "194.33.248.0/24", "194.33.249.0/24", "128.77.75.64/26"]
+        destination_address_prefix = "*"
+        description                = "Allow RDP inbound from MoJ Ranges."
+      }
+    }
+  }
   "03" = {
     logic_app_site_config = {
       runtime_scale_monitoring_enabled = true
