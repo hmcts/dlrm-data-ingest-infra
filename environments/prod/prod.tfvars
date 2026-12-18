@@ -150,6 +150,7 @@ landing_zones = {
   "03" = {
     logic_app_site_config = {
       runtime_scale_monitoring_enabled = true
+      dotnet_framework_version         = "v6.0"
     }
     project                        = "TEC Legacy Migration"
     deploy_bastion                 = true
